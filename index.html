@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>📘 STAT1253 | الاحتمالات والإحصاء – المرجع الشامل (عربي/English)</title>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+            background: #0a0a0f;
+            color: #e0e0e0;
+            line-height: 1.8;
+            padding: 15px;
+        }
+        .book {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: #0d0d1a;
+            border-radius: 30px;
+            padding: 25px;
+            box-shadow: 0 30px 50px rgba(0,0,0,0.8), 0 0 0 2px #4a4a6a inset, 0 0 0 3px #ffd700 inset;
+        }
+        @media (max-width: 768px) {
+            body { padding: 8px; }
+            .book { padding: 15px; }
+            .cover h1 { font-size: 2em; }
+            .chapter-title { font-size: 1.5em; }
+        }
+        .cover {
+            background: linear-gradient(145deg, #1a1a2e, #0a0a1a);
+            border-radius: 25px;
+            padding: 25px;
+            margin-bottom: 25px;
+            text-align: center;
+            border-bottom: 5px solid #ffd700;
+            border-top: 5px solid #ffd700;
+        }
+        .cover h1 {
+            font-size: 3em;
+            color: #ffd700;
+            margin-bottom: 10px;
+        }
+        .cover h2 {
+            font-size: 1.6em;
+            color: #7fffd4;
+        }
+        .chapter-title {
+            font-size: 2em;
+            color: #ffd700;
+            border-right: 8px solid #ffd700;
+            padding-right: 20px;
+            margin: 40px 0 25px;
+            background: linear-gradient(90deg, #1a1a3a, transparent);
+            padding: 12px 20px;
+            border-radius: 0 20px 20px 0;
+        }
+        .card {
+            background: #14142b;
+            border-radius: 20px;
+            padding: 22px;
+            margin: 20px 0;
+            border: 1px solid #4a4a6a;
+            transition: 0.2s;
+        }
+        .card:hover {
+            border-color: #ffd700;
+            box-shadow: 0 0 20px rgba(255,215,0,0.2);
+        }
+        .card-title {
+            font-size: 1.6em;
+            color: #7fffd4;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #ffd700;
+            padding-bottom: 8px;
+        }
+        .math {
+            background: #0a0a1a;
+            padding: 12px;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 1.1rem;
+            direction: ltr;
+            margin: 12px 0;
+            overflow-x: auto;
+        }
+        .step-solution {
+            background: #0a0a1a;
+            padding: 18px;
+            border-radius: 15px;
+            margin-top: 12px;
+            border-right: 4px solid #ffd700;
+        }
+        .step {
+            margin-bottom: 12px;
+            padding: 8px 12px;
+            background: #1a1a3a;
+            border-radius: 10px;
+        }
+        .step-number {
+            display: inline-block;
+            background: #ffd700;
+            color: #0a0a0a;
+            width: 26px;
+            height: 26px;
+            text-align: center;
+            border-radius: 50%;
+            font-weight: bold;
+            margin-left: 10px;
+            font-size: 0.9em;
+        }
+        .calc-note {
+            background: #2a2a4a;
+            border-right: 5px solid #25D366;
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 10px;
+            font-family: monospace;
+        }
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        .example-card {
+            background: #1a1a3a;
+            border-radius: 15px;
+            padding: 16px;
+            border: 1px solid #7fffd4;
+        }
+        .comparison-table {
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #1a1a3a;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        th {
+            background: #ffd700;
+            color: #0a0a0a;
+            padding: 10px;
+            font-weight: bold;
+        }
+        td {
+            padding: 8px;
+            border: 1px solid #4a4a6a;
+            vertical-align: top;
+        }
+        .badge-discrete { background: #4caf50; color: white; padding: 3px 8px; border-radius: 15px; font-size: 0.8em; display: inline-block; }
+        .badge-continuous { background: #2196f3; color: white; padding: 3px 8px; border-radius: 15px; font-size: 0.8em; display: inline-block; }
+        .text-gold { color: #ffd700; }
+        .text-aqua { color: #7fffd4; }
+        .text-green { color: #4caf50; }
+        .key-point {
+            background: #2a2a4a;
+            border-right: 5px solid #ffd700;
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 10px;
+        }
+        .footer {
+            margin-top: 40px;
+            padding: 20px;
+            background: #0a0a1a;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid #ffd700;
+        }
+        .footer-btn {
+            background: #ffd700;
+            color: #0a0a0a;
+            padding: 8px 20px;
+            border-radius: 50px;
+            border: none;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1em;
+            cursor: pointer;
+            margin: 5px;
+            font-weight: bold;
+        }
+        .print-btn {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            background: #ffd700;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6em;
+            cursor: pointer;
+            border: none;
+            z-index: 1000;
+        }
+        @media print {
+            .print-btn, .footer-btn { display: none; }
+        }
+        hr { border-color: #4a4a6a; margin: 15px 0; }
+        .formula-list li { margin-bottom: 8px; }
+        /* style for added english translation */
+        .eng-trans {
+            font-size: 0.85rem;
+            color: #bbbbdd;
+            border-top: 1px dashed #ffd70060;
+            margin-top: 10px;
+            padding-top: 8px;
+            direction: ltr;
+            text-align: left;
+        }
+        .eng-trans-inline {
+            display: block;
+            font-size: 0.85rem;
+            color: #b9b9e6;
+            margin-top: 5px;
+        }
+        .eng-cell {
+            font-size: 0.75rem;
+            color: #c0c0e0;
+            display: block;
+            margin-top: 4px;
+            direction: ltr;
+            text-align: left;
+        }
+        .eng-table-note {
+            font-size: 0.8rem;
+            color: #aaaadd;
+            margin-top: 8px;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+<div class="book" id="bookContent">
+    <!-- ==================== الغلاف + ترجمة ==================== -->
+    <div class="cover">
+        <h1>📊 الاحتمالات والإحصاء <span style="font-size:0.5em;">STAT1253</span></h1>
+        <div class="eng-trans-inline"><strong>English:</strong> Probability and Statistics STAT1253</div>
+        <h2>الدرس 3 - 4 - 5 - 6</h2>
+        <div class="eng-trans-inline"><strong>English:</strong> Lessons 3 - 4 - 5 - 6</div>
+        <p class="text-aqua">الاحتمال | المتغيرات العشوائية | القيمة المتوقعة | التباين</p>
+        <div class="eng-trans-inline"><strong>English:</strong> Probability | Random Variables | Expected Value | Variance</div>
+        <p class="text-gold">📚 المرجع الشامل: القوانين + الأمثلة التفصيلية + دليل التمييز بين التوزيعات</p>
+        <div class="eng-trans-inline"><strong>English:</strong> Comprehensive Reference: Laws + Detailed Examples + Guide to Distinguishing Distributions</div>
+    </div>
+
+    <!-- ==================== القسم 1: قوانين الاحتمالات الأساسية ==================== -->
+    <div class="chapter-title">📐 قوانين الاحتمالات الأساسية</div>
+    <div class="eng-trans" style="margin-top:-20px; margin-bottom:10px;"><strong>📐 Basic Probability Laws (English)</strong></div>
+    
+    <div class="card">
+        <div class="card-title">📌 القوانين الرئيسية <span style="font-size:0.7rem;">| Main Laws</span></div>
+        <div class="math">\[ P(A) = \frac{n(A)}{N} \quad \text{(للتجارب المتساوية)} \]</div>
+        <div class="math">\[ P(A \cup B) = P(A) + P(B) - P(A \cap B) \quad \text{(قاعدة الجمع)} \]</div>
+        <div class="math">\[ P(B|A) = \frac{P(A \cap B)}{P(A)} \quad \text{(الاحتمال الشرطي)} \]</div>
+        <div class="math">\[ P(A \cap B) = P(A)P(B) \quad \text{(إذا كان A, B مستقلين)} \]</div>
+        <div class="math">\[ P(A) = \sum_{i=1}^n P(B_i)P(A|B_i) \quad \text{(قانون الاحتمال الكلي)} \]</div>
+        <div class="math">\[ P(B_j|A) = \frac{P(B_j)P(A|B_j)}{\sum_{i=1}^n P(B_i)P(A|B_i)} \quad \text{(قاعدة بايز)} \]</div>
+        <div class="eng-trans"><strong>English summary:</strong> Classical probability, addition rule, conditional probability, independence, law of total probability, Bayes' theorem.</div>
+    </div>
+
+    <!-- ==================== القسم 2: التباديل والتوافيق + الآلة ==================== -->
+    <div class="chapter-title">🧮 التباديل والتوافيق + استخدام الآلة الحاسبة</div>
+    <div class="eng-trans" style="margin-top:-20px;"><strong>🧮 Permutations & Combinations + Calculator Usage</strong></div>
+    
+    <div class="card">
+        <div class="card-title">القوانين الأساسية <span style="font-size:0.7rem;">| Basic Formulas</span></div>
+        <div class="math">\[ P(n,r) = \frac{n!}{(n-r)!} \quad , \quad C(n,r) = \binom{n}{r} = \frac{n!}{r!(n-r)!} \]</div>
+        <div class="calc-note">
+            🔢 <strong>طريقة استخدام الآلة (CASIO fx-991):</strong><br>
+            • <strong>nCr (التوافيق):</strong> أدخل n ثم SHIFT ثم ÷ (nCr) ثم r ثم =<br>
+            • <strong>nPr (التباديل):</strong> أدخل n ثم SHIFT ثم × (nPr) ثم r ثم =<br>
+            📌 مثال: 10C3 = 10 SHIFT ÷ 3 = 120<br>
+            📌 مثال: 10P3 = 10 SHIFT × 3 = 720
+            <div class="eng-trans" style="margin-top:8px;"><strong>English (Calculator):</strong> nCr → Combinations, nPr → Permutations. e.g., 10C3=120, 10P3=720.</div>
+        </div>
+        <div class="examples-grid">
+            <div class="example-card"><strong>📌 مثال توافيق:</strong> اختيار 3 من 12 = \( \binom{12}{3}=220 \)<br>بالآلة: 12 SHIFT nCr 3 = 220<br><span class="eng-cell">English: Combinations: choose 3 out of 12 = 220</span></div>
+            <div class="example-card"><strong>📌 مثال تباديل:</strong> ترتيب 4 من 8 = \( P(8,4)=1680 \)<br>بالآلة: 8 SHIFT nPr 4 = 1680<br><span class="eng-cell">English: Permutations: arrange 4 out of 8 = 1680</span></div>
+            <div class="example-card"><strong>📌 توافيق مع شرط:</strong> اختيار 2 رجال من 5 و 3 نساء من 4 = C(5,2)×C(4,3)=10×4=40<br><span class="eng-cell">English: Conditional combinations: 2 men from 5 & 3 women from 4 = 40</span></div>
+        </div>
+    </div>
+
+    <!-- ==================== القسم 3: المتغيرات العشوائية المتقطعة ==================== -->
+    <div class="chapter-title">📊 المتغيرات العشوائية المتقطعة – أمثلة تفصيلية</div>
+    <div class="eng-trans"><strong>📊 Discrete Random Variables – Detailed Examples</strong></div>
+
+    <div class="card">
+        <div class="card-title">🎯 مثال 1: توزيع عدد السيارات (دالة الكتلة) <span class="eng-cell" style="display:inline-block;">| Example 1: Cars Distribution (PMF)</span></div>
+        <p><strong>المعطيات:</strong> P(0)=0.1, P(1)=0.4, P(2)=0.3, P(3)=0.2</p>
+        <div class="step-solution">
+            <div class="step"><span class="step-number">1</span> التحقق: 0.1+0.4+0.3+0.2 = 1 ✓ <span class="eng-cell">Check: sum =1 ✓</span></div>
+            <div class="step"><span class="step-number">2</span> دالة الكتلة: f(0)=0.1, f(1)=0.4, f(2)=0.3, f(3)=0.2 <span class="eng-cell">PMF values</span></div>
+            <div class="step"><span class="step-number">3</span> F(2)=P(X≤2)=0.1+0.4+0.3=0.8 <span class="eng-cell">Cumulative probability</span></div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">🎲 مثال 2: التوزيع الهندسي (Geometric) <span class="eng-cell">| Geometric Distribution</span></div>
+        <p><strong>المسألة:</strong> احتمال النجاح = 0.2، أوجد P(X=3) حيث X = عدد المحاولات حتى أول نجاح</p>
+        <div class="step-solution">
+            <div class="step"><span class="step-number">1</span> القانون: \(P(X=k) = (1-p)^{k-1}p\)</div>
+            <div class="step"><span class="step-number">2</span> \(P(X=3) = (0.8)^{2} \times 0.2 = 0.64 \times 0.2 = 0.128\)</div>
+            <div class="calc-note">📱 بالآلة: 0.8 × 0.8 = 0.64 ثم × 0.2 = 0.128 <span class="eng-cell">Calculator: 0.8×0.8×0.2=0.128</span></div>
+            <div class="eng-trans"><strong>Translation:</strong> Geometric probability: P(X=3)=0.128</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">📞 مثال 3: توزيع بواسون (Poisson) <span class="eng-cell">| Poisson Distribution</span></div>
+        <p><strong>المسألة:</strong> متوسط الزيارات λ=4/ساعة، أوجد P(X=2)</p>
+        <div class="step-solution">
+            <div class="step"><span class="step-number">1</span> القانون: \(P(X=k) = \frac{e^{-λ}λ^k}{k!}\)</div>
+            <div class="step"><span class="step-number">2</span> \(P(X=2) = \frac{e^{-4} \times 4^2}{2!} = \frac{0.0183 \times 16}{2} = 0.1465\)</div>
+            <div class="calc-note">📱 بالآلة: shift e^x ثم -4 = 0.0183، × 16 ÷ 2 = 0.1465 <span class="eng-cell">Calculator steps</span></div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">🎲 مثال 4: التوزيع ذو الحدين (Binomial) <span class="eng-cell">| Binomial Distribution</span></div>
+        <p><strong>المسألة:</strong> رمي قطعة نقود 5 مرات، P(X=3) حيث X = عدد مرات الصورة</p>
+        <div class="step-solution">
+            <div class="step"><span class="step-number">1</span> \(P(X=k) = \binom{n}{k}p^k(1-p)^{n-k}\)، n=5, p=0.5</div>
+            <div class="step"><span class="step-number">2</span> \(\binom{5}{3}=10\)، \(0.5^3=0.125\)، \(0.5^2=0.25\)</div>
+            <div class="step"><span class="step-number">3</span> \(P=10 \times 0.125 \times 0.25 = 0.3125\)</div>
+        </div>
+    </div>
+
+    <!-- ==================== القسم 4: المتغيرات العشوائية المتصلة ==================== -->
+    <div class="chapter-title">📈 المتغيرات العشوائية المتصلة – أمثلة تفصيلية</div>
+    <div class="eng-trans"><strong>📈 Continuous Random Variables – Detailed Examples</strong></div>
+
+    <div class="card">
+        <div class="card-title">🔢 مثال 1: إيجاد ثابت الدالة <span class="eng-cell">| Finding constant of PDF</span></div>
+        <p><strong>المسألة:</strong> \(f(x)=k(1-x^2)\)، -1<x<1</p>
+        <div class="step-solution">
+            <div class="step"><span class="step-number">1</span> \(\int_{-1}^{1} k(1-x^2)dx = k[x - \frac{x^3}{3}]_{-1}^{1} = k(\frac{2}{3} - (-\frac{2}{3})) = k \cdot \frac{4}{3} = 1\)</div>
+            <div class="step"><span class="step-number">2</span> \(k = \frac{3}{4}\)</div>
+            <div class="eng-trans">English: The constant k = 3/4</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">⏱️ مثال 2: التوزيع الأسي (Exponential) <span class="eng-cell">| Exponential Distribution</span></div>
+        <p><strong>المسألة:</strong> \(f(x)=2e^{-2x}\)، x>0</p>
+        <div class="step-solution">
+            <div class="step"><span class="step-number">1</span> \(E(X)=\frac{1}{λ}=\frac{1}{2}=0.5\)</div>
+            <div class="step"><span class="step-number">2</span> \(Var(X)=\frac{1}{λ^2}=\frac{1}{4}=0.25\)</div>
+            <div class="eng-trans">English: Mean = 0.5, Variance = 0.25</div>
+        </div>
+    </div>
+
+    <!-- ==================== القسم 5: القيمة المتوقعة والتباين ==================== -->
+    <div class="chapter-title">📊 القيمة المتوقعة والتباين – القوانين والأمثلة</div>
+    <div class="eng-trans"><strong>📊 Expected Value and Variance – Formulas & Examples</strong></div>
+
+    <div class="card">
+        <div class="card-title">📌 القوانين الأساسية <span class="eng-cell">| Core Formulas</span></div>
+        <div class="math">\[ E(X) = \sum x f(x) \quad \text{(متقطع)}, \quad E(X) = \int x f(x) dx \quad \text{(متصل)} \]</div>
+        <div class="math">\[ Var(X) = E(X^2) - [E(X)]^2 \]</div>
+        <div class="math">\[ E(aX+b) = aE(X)+b, \quad Var(aX+b) = a^2 Var(X) \]</div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">💰 مثال تطبيقي: العائد المتوقع <span class="eng-cell">| Expected Return</span></div>
+        <p><strong>المسألة:</strong> ربح 1000$ باحتمال 0.6، خسارة 200$ باحتمال 0.4</p>
+        <div class="step-solution">
+            <div class="step"><span class="step-number">1</span> \(E(X) = 1000 \times 0.6 + (-200) \times 0.4 = 600 - 80 = 520\)$</div>
+            <div class="eng-trans">English: Expected profit = $520</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">📈 مثال: حساب E(X) و Var(X) لتوزيع متقطع <span class="eng-cell">| Discrete example</span></div>
+        <p><strong>المعطيات:</strong> f(0)=0.2, f(1)=0.5, f(2)=0.2, f(3)=0.1</p>
+        <div class="step-solution">
+            <div class="step"><span class="step-number">1</span> \(E(X)=0×0.2+1×0.5+2×0.2+3×0.1=0+0.5+0.4+0.3=1.2\)</div>
+            <div class="step"><span class="step-number">2</span> \(E(X^2)=0×0.2+1×0.5+4×0.2+9×0.1=0.5+0.8+0.9=2.2\)</div>
+            <div class="step"><span class="step-number">3</span> \(Var=2.2-(1.2)^2=2.2-1.44=0.76\)</div>
+        </div>
+    </div>
+
+    <!-- ==================== القسم 6: دليل التمييز بين التوزيعات ==================== -->
+    <div class="chapter-title">🔍 دليل شامل: كيف تختار التوزيع الاحتمالي المناسب؟</div>
+    <div class="eng-trans"><strong>🔍 Comprehensive Guide: How to choose the appropriate probability distribution?</strong></div>
+
+    <div class="card">
+        <div class="card-title">📊 جدول مقارنة التوزيعات المتقطعة <span class="eng-cell">| Discrete Distributions Comparison</span></div>
+        <div class="comparison-table">
+            <table>
+                <thead><tr><th>التوزيع</th><th>متى نستخدمه؟</th><th>المعاملات</th><th>القوانين</th></tr></thead>
+                <tbody>
+                    <tr><td><span class="badge-discrete">Binomial</span><br><span class="eng-cell">Binomial</span></td><td>عدد ثابت من المحاولات المستقلة، نتيجتان فقط<br><span class="eng-cell">Fixed independent trials, two outcomes</span></td><td>n, p</td><td>E=np, Var=np(1-p)</td></tr>
+                    <tr><td><span class="badge-discrete">Poisson</span><br><span class="eng-cell">Poisson</span></td><td>عدد الأحداث في فترة زمنية/مكانية بمعدل ثابت<br><span class="eng-cell">Events in fixed interval, constant rate</span></td><td>λ</td><td>E=λ, Var=λ</td></tr>
+                    <tr><td><span class="badge-discrete">Geometric</span><br><span class="eng-cell">Geometric</span></td><td>عدد المحاولات حتى أول نجاح<br><span class="eng-cell">Trials until first success</span></td><td>p</td><td>E=1/p, Var=(1-p)/p²</td></tr>
+                    <tr><td><span class="badge-discrete">Hypergeometric</span><br><span class="eng-cell">Hypergeometric</span></td><td>سحب بدون إرجاع من مجتمع محدود<br><span class="eng-cell">Sampling without replacement</span></td><td>N, K, n</td><td>E=n(K/N)</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">📈 جدول مقارنة التوزيعات المتصلة <span class="eng-cell">| Continuous Distributions Comparison</span></div>
+        <div class="comparison-table">
+            <table>
+                <thead><tr><th>التوزيع</th><th>متى نستخدمه؟</th><th>المعاملات</th><th>القوانين</th></tr></thead>
+                <tbody>
+                    <tr><td><span class="badge-continuous">Normal</span><br><span class="eng-cell">Normal</span></td><td>بيانات طبيعية (أوزان، أطوال)، منحنى جرسي<br><span class="eng-cell">Bell-shaped, natural data</span></td><td>μ, σ²</td><td>E=μ, Var=σ²</td></tr>
+                    <tr><td><span class="badge-continuous">Exponential</span><br><span class="eng-cell">Exponential</span></td><td>عمر المنتج، وقت الانتظار<br><span class="eng-cell">Lifetime, waiting time</span></td><td>λ</td><td>E=1/λ, Var=1/λ²</td></tr>
+                    <tr><td><span class="badge-continuous">Uniform</span><br><span class="eng-cell">Uniform</span></td><td>جميع القيم متساوية الاحتمال<br><span class="eng-cell">All values equally likely</span></td><td>a, b</td><td>E=(a+b)/2, Var=(b-a)²/12</td></tr>
+                    <tr><td><span class="badge-continuous">Beta</span><br><span class="eng-cell">Beta</span></td><td>نسب واحتمالات بين 0 و1<br><span class="eng-cell">Proportions, probabilities (0,1)</span></td><td>α, β</td><td>E=α/(α+β)</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">🧭 مخطط الاختيار السريع <span class="eng-cell">| Quick Selection Guide</span></div>
+        <div class="key-point">
+            <p>🔹 <strong class="text-green">متقطع →</strong> هل المحاولات مستقلة؟</p>
+            <p style="margin-right: 25px;">✓ نعم، عدد ثابت ← <strong>Binomial</strong> <span class="eng-cell">(Fixed trials, independent → Binomial)</span></p>
+            <p style="margin-right: 25px;">✓ نعم، حتى أول نجاح ← <strong>Geometric</strong> <span class="eng-cell">(Trials until first success → Geometric)</span></p>
+            <p style="margin-right: 25px;">✓ معدل ثابت في الزمن ← <strong>Poisson</strong> <span class="eng-cell">(Constant rate over time → Poisson)</span></p>
+            <p style="margin-right: 25px;">✗ سحب بدون إرجاع ← <strong>Hypergeometric</strong> <span class="eng-cell">(Without replacement → Hypergeometric)</span></p>
+            <p>🔹 <strong class="text-blue">متصل →</strong> ما شكل البيانات؟</p>
+            <p style="margin-right: 25px;">✓ منحنى جرسي ← <strong>Normal</strong> <span class="eng-cell">(Bell-shaped → Normal)</span></p>
+            <p style="margin-right: 25px;">✓ عمر أو وقت انتظار ← <strong>Exponential</strong> <span class="eng-cell">(Lifetime/waiting → Exponential)</span></p>
+            <p style="margin-right: 25px;">✓ جميع القيم متساوية ← <strong>Uniform</strong> <span class="eng-cell">(Equal interval → Uniform)</span></p>
+        </div>
+    </div>
+
+    <!-- ==================== القسم 7: أمثلة تطبيقية للتمييز ==================== -->
+    <div class="chapter-title">🎯 أمثلة تطبيقية: حدد التوزيع المناسب</div>
+    <div class="eng-trans"><strong>🎯 Application Examples: Identify the correct distribution</strong></div>
+
+    <div class="examples-grid">
+        <div class="example-card"><strong>📌 مثال 1:</strong> عدد الزبائن في الساعة بمعدل 10 ← <span class="text-green">Poisson</span><br><span class="eng-cell">Customers per hour (mean=10) → Poisson</span></div>
+        <div class="example-card"><strong>📌 مثال 2:</strong> رمي عملة 20 مرة ← <span class="text-green">Binomial</span><br><span class="eng-cell">Coin toss 20 times → Binomial</span></div>
+        <div class="example-card"><strong>📌 مثال 3:</strong> عمر بطارية ← <span class="text-blue">Exponential</span><br><span class="eng-cell">Battery lifetime → Exponential</span></div>
+        <div class="example-card"><strong>📌 مثال 4:</strong> سحب كرات بدون إرجاع ← <span class="text-green">Hypergeometric</span><br><span class="eng-cell">Drawing balls without replacement → Hypergeometric</span></div>
+        <div class="example-card"><strong>📌 مثال 5:</strong> أوزان الطلاب ← <span class="text-blue">Normal</span><br><span class="eng-cell">Student weights → Normal</span></div>
+        <div class="example-card"><strong>📌 مثال 6:</strong> عدد المحاولات حتى أول نجاح ← <span class="text-green">Geometric</span><br><span class="eng-cell">Trials until first success → Geometric</span></div>
+    </div>
+
+    <!-- ==================== جدول ملخص القوانين ==================== -->
+    <div class="card">
+        <div class="card-title">📚 ملخص جميع القوانين في صفحة واحدة <span class="eng-cell">| One‑page Formula Summary</span></div>
+        <div class="math">\[
+            \begin{array}{|l|l|}
+            \hline
+            \text{التباديل} & P(n,r) = \frac{n!}{(n-r)!} \\
+            \text{التوافيق} & C(n,r) = \frac{n!}{r!(n-r)!} \\
+            \text{قاعدة الجمع} & P(A\cup B)=P(A)+P(B)-P(A\cap B) \\
+            \text{الاحتمال الشرطي} & P(B|A)=\frac{P(A\cap B)}{P(A)} \\
+            \text{الاستقلال} & P(A\cap B)=P(A)P(B) \\
+            \text{قانون الاحتمال الكلي} & P(A)=\sum P(B_i)P(A|B_i) \\
+            \text{قاعدة بايز} & P(B_j|A)=\frac{P(B_j)P(A|B_j)}{\sum P(B_i)P(A|B_i)} \\
+            \text{القيمة المتوقعة} & E(X)=\sum x f(x)\;\text{أو}\;\int x f(x)dx \\
+            \text{التباين} & Var(X)=E(X^2)-[E(X)]^2 \\
+            \text{الخصائص الخطية} & E(aX+b)=aE(X)+b,\; Var(aX+b)=a^2Var(X) \\
+            \text{Binomial} & P(X=k)=\binom{n}{k}p^k(1-p)^{n-k},\; E=np,\; Var=np(1-p) \\
+            \text{Poisson} & P(X=k)=\frac{e^{-\lambda}\lambda^k}{k!},\; E=\lambda,\; Var=\lambda \\
+            \text{Geometric} & P(X=k)=(1-p)^{k-1}p,\; E=1/p,\; Var=(1-p)/p^2 \\
+            \text{Exponential} & f(x)=\lambda e^{-\lambda x},\; E=1/\lambda,\; Var=1/\lambda^2 \\
+            \text{Uniform} & f(x)=\frac{1}{b-a},\; E=\frac{a+b}{2},\; Var=\frac{(b-a)^2}{12} \\
+            \hline
+            \end{array}
+        \]</div>
+        <div class="eng-trans">📘 <strong>English note:</strong> All core formulas (permutations, combinations, probability rules, expectation, variance, and distribution formulas) are summarized above.</div>
+    </div>
+
+    <div class="footer">
+        <button class="footer-btn" onclick="window.print()">📥 حفظ كـ PDF / Save as PDF</button>
+        <button class="footer-btn" onclick="location.reload()">🔄 تحديث / Refresh</button>
+        <p class="text-gold">📊 جامعة تبوك – كلية العلوم – قسم الإحصاء | STAT1253</p>
+        <p class="text-aqua">✨ المرجع الشامل: القوانين + الأمثلة التفصيلية + دليل التمييز بين التوزيعات + استخدام الآلة الحاسبة<br>
+        ✨ Comprehensive Reference: Laws + Detailed Examples + Distribution Guide + Calculator Usage</p>
+    </div>
+</div>
+<button class="print-btn" onclick="window.print()">🖨️</button>
+
+<script>
+    if (typeof MathJax !== 'undefined') {
+        MathJax.typesetPromise();
+    }
+</script>
+</body>
+</html>
